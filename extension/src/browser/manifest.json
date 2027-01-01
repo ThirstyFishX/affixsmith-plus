@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Affixsmith Plus+ link",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Connects Affixsmith Plus+ on this PC with the trade site in your own browser. Your password and your cookies stay in the browser.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjLIyQEOhB1xOsFtSKp+VWAdGnQGqu79RNXaev6J9j4VOCIltboJdh8jOB/ml0/w0RrKG9b2fx1MX4MdseMIpXreaqhP/cutJwARv3sUSCQ3CrAQlY+55oivbC53tvi7KKwyMabf1FVXPBTZl0GIOnfd403SLQYMTNbiOpJXojwxq59bTR8tZGQDYdGadz36n5lwO8Qn8Vueq76Isd1tVTWsLThZq6+KL/wOPOtD4/DqRX+ZWl+GjQt8GmJ5J0hl7gO5KDTeqhDB3v3UyMt36Y/FhkhG+5TAKD+xv+KI0BkJjXTEQeVbcDseTi+dZ/rhqClE1wK4ENp5S0KdSaISmlQIDAQAB",
   "minimum_chrome_version": "120",
