@@ -16,7 +16,7 @@ let sure = false
 wipe.onclick = async () => {
   if (!sure) {
     sure = true; const s = await chrome.runtime.sendMessage({ t: 'state' }); wipe.textContent = T('Yes, delete everything', 'Evet, hepsini sil'); at('sure').hidden = false
-    at('sure').textContent = T('You are logged out of the trade site in this browser, its cookies are deleted and this extension removes itself. ', 'Bu tarayıcıda pazar sitesinden çıkarsın, sitenin çerezleri silinir, eklenti kendini kaldırır. ') + (s.on ? T('Affixsmith Plus+ on this PC deletes your key, settings and data too.', 'Bilgisayardaki Affixsmith Plus+ da anahtarını, ayarlarını ve verilerini siler.') : T('Affixsmith Plus+ is not open, so nothing is deleted on the PC. Open it first for that.', 'Affixsmith Plus+ açık değil, bilgisayardakiler silinmez. Onlar için önce programı aç.'))
+    at('sure').textContent = T('You are logged out of the trade site in this browser, its cookies are deleted and this extension removes itself. ', 'Bu tarayıcıda pazar sitesinden çıkarsın, sitenin çerezleri silinir, eklenti kendini kaldırır. ') + (s.on ? T('Affixsmith Plus+ on this PC deletes your settings and data too.', 'Bilgisayardaki Affixsmith Plus+ da ayarlarını ve verilerini siler.') : T('Affixsmith Plus+ is not open, so nothing is deleted on the PC. Open it first for that.', 'Affixsmith Plus+ açık değil, bilgisayardakiler silinmez. Onlar için önce programı aç.'))
   } else { wipe.disabled = true; void chrome.runtime.sendMessage({ t: 'wipe' }) }
 }
 void draw()

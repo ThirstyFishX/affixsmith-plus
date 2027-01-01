@@ -3,8 +3,9 @@
 <p align="center"><b>Affixsmith with your own trade account.</b><br>Travel to Hideout, messages, your sales and live search, inside the app.</p>
 <p align="center"><a href="#what-plus-adds">What it adds</a> · <a href="#set-it-up">Set it up</a> · <a href="#your-login-and-your-data">Your data</a> · <a href="#the-risk">The risk</a> · <a href="README.tr.md">Türkçe</a></p>
 
-Plus+ is a separate edition for invited players. You need a key to open it, made for your PC. It costs nothing, and it isn't for sale.
-Looking for the normal app, without a login and open to everybody? That is [Affixsmith](https://github.com/ThirstyFishX/affixsmith).
+Plus+ is a separate edition. So many of you asked for a login that there is one now. It's free, open to everybody, and isn't for sale.
+**GGG hasn't approved it, and it can put your account at risk. You use it on your own responsibility; we take none for what happens to your account.** [Read about the risk](#the-risk) first.
+Looking for the normal app, without a login? That is [Affixsmith](https://github.com/ThirstyFishX/affixsmith).
 
 ## What Plus+ adds
 
@@ -24,7 +25,7 @@ Everything the two editions share is explained in the [list of features](https:/
 
 ## Set it up
 
-1. Download `Affixsmith-Plus-Setup.exe` from the [latest release](https://github.com/ThirstyFishX/affixsmith-plus/releases/latest), and install it. It shows the code of your PC. Send that to whoever invited you, and enter the key you get back.
+1. Download `Affixsmith-Plus-Setup.exe` from the [latest release](https://github.com/ThirstyFishX/affixsmith-plus/releases/latest), and install it. Or press **Switch to Plus+** on the first page of the normal Affixsmith, which does that for you. Read the text about the risk and tick the three boxes if you agree.
 2. Press the round button at the top right and follow the four steps. They add a small extension to Chrome, Edge or Brave.
 3. Log in to the trade site in that browser, as always.
 
@@ -34,13 +35,14 @@ If you use the normal Affixsmith already, your keys and settings are taken over.
 
 **Turning it off:** click the extension in the browser and flip the switch. It does nothing until you switch it on again.
 
+**Going back:** Settings > General > **Back to the normal Affixsmith** deletes everything of Plus+ except your shortcuts, logs you out of the trade site in the connected browser, removes the extension and opens the normal app. Plus+ itself stays installed until you remove it in the Windows settings.
+
 ## Your login and your data
 
 - Your password is typed on the official site only. Plus+ doesn't see it, and it doesn't read cookies.
 - There is no server of ours. We don't receive your name, your searches, your sales or anything else, so there's nothing of yours to steal from us or from this page.
 - The extension only works on `pathofexile2.com` and only talks to the app on your own PC.
-- Settings > Log lists what is kept on your PC and what the app has done. One button there deletes all of it, your key and login included.
-- Keys aren't stored here, and neither are names. A key that was taken back is listed by a checksum that says nothing about its owner.
+- Settings > Log lists what is kept on your PC and what the app has done. One button there deletes all of it, your login included.
 
 ### See for yourself
 
@@ -54,7 +56,7 @@ The app itself can only reach these addresses:
 | `web.poecdn.com` | Currency prices from GGG |
 | `api.poe2scout.com` | Prices of uniques |
 | `repoe-fork.github.io` | Pictures of items |
-| `raw.githubusercontent.com` | Craft data, and the number of the newest version |
+| `raw.githubusercontent.com` | Craft data, and a small signed note: the newest version, and what is switched off |
 | `github.com` | A new version of the app |
 | `release-assets.githubusercontent.com` | The same file, where GitHub keeps it |
 
@@ -62,7 +64,14 @@ More in [Privacy](docs/privacy.md).
 
 ## The risk
 
-Plus+ uses your account through the same website you use yourself. GGG hasn't approved it, and nobody can promise that it has no consequences for an account. The app says so before you start, and you decide.
+Plus+ uses your account through the same website you use yourself. GGG hasn't approved it. Its terms don't allow other programs access to your account without its permission, and it can restrict or close an account for that. We think the risk is low, but it isn't zero, and the more people use Plus+, the more it gets noticed.
+
+**What happens to your account is your own responsibility.** You decide to use Plus+, you get it as it is, and the people who make it take no responsibility for the consequences. The app asks you to agree to that before it starts. If you don't, the normal [Affixsmith](https://github.com/ThirstyFishX/affixsmith) works without your account.
+
+**Don't let a macro or another program press the buttons.** GGG forbids automation, and it can cost you your account. The app makes that harder on purpose: one press does one thing, a new listing of a live search can't be pressed in the first moment, its button stands somewhere else each time, and after five presses of Travel or Message in a minute there is a break of five minutes.
+
+**We can switch parts off.** If Travel, live search, History or the searches with your account turn out to be a danger, we can stop that part for everybody without a new version. Every copy reads a small signed note for that each quarter of an hour. The note can only switch parts off; it can't make the app do anything, and it tells us nothing about you. If the app can't read it for three days, the parts that use your account rest until it can.
+
 It reads no game memory, changes no game files and plays nothing for you.
 
 ---

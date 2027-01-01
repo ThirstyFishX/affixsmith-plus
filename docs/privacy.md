@@ -13,16 +13,20 @@ You log in on the official site, in your own browser. A small extension there ta
 
 ## What is kept on your PC
 
-In `%APPDATA%\affixsmith-plus`: your key and settings, the secret that connects the browser, when searches and other requests were sent in the last hours, craft data, price lists and item pictures.
+In `%APPDATA%\affixsmith-plus`: your settings, that you agreed to the text about the risk, what the last note said, the secret that connects the browser, when searches and other requests were sent in the last hours, craft data, price lists and item pictures.
 
 Not kept: your password, cookies, what you searched for, listings, names of sellers, your sales. The log in the settings is only in memory and is gone when the app closes.
 
 ## Deleting it
 
-Settings > Log > "Delete all logs and data" removes the key, the settings and all data. In a connected browser it also logs you out of the trade site, deletes its cookies and removes the extension. The small window of the extension has the same button. Two things stay: the times of your last searches, for up to six hours, so that the limit of the site holds, and passwords that the browser itself has saved.
+Settings > Log > "Delete all logs and data" removes the settings and all data. In a connected browser it also logs you out of the trade site, deletes its cookies and removes the extension. The small window of the extension has the same button. Two things stay: the times of your last searches, for up to six hours, so that the limit of the site holds, and passwords that the browser itself has saved.
 
-## Keys
+## Going back to the normal app
 
-A key holds the name we were given for you, a date and the code of your PC. That code is worked out from a number Windows gave itself; the number can't be worked out from it, and the app sends it nowhere. You pass it on yourself. The app checks the key on your PC.
+Settings > General > "Back to the normal Affixsmith" deletes the same things, with one difference: your shortcuts stay in `config.json`, so that you don't have to set them again if you return.
 
-With the number of the newest version, the app also reads which keys were taken back. That list has checksums only, no keys and no names. If it can't be read for 30 days, the app stays closed until it can. Keys are not stored on GitHub, and neither is the secret half that makes them. Every change is checked for both before it is uploaded.
+## The note the app reads
+
+Every quarter of an hour the app reads one small file from GitHub: the newest version, and which parts that use your account are switched off for everybody. It is signed, so nobody else can write one. It can switch parts off and nothing more. The request tells GitHub your IP address, like any download, and tells us nothing. When the note can't be read for three days, those parts rest until it can.
+
+There is no key and no registration. Versions up to 0.37.7 needed a key with a name in it; the new version deletes it from your PC when it starts.

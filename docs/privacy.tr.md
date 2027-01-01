@@ -13,16 +13,20 @@ Resmi siteye kendi tarayıcında girersin. Oradaki küçük eklenti, uygulamada 
 
 ## Bilgisayarında ne tutulur?
 
-`%APPDATA%\affixsmith-plus` içinde: anahtarın ve ayarların, tarayıcıyı bağlayan gizli sayı, son saatlerde isteklerin ne zaman gönderildiği, craft verisi, fiyat listeleri ve item resimleri.
+`%APPDATA%\affixsmith-plus` içinde: ayarların, risk metnini kabul ettiğin, son duyurunun söylediği, tarayıcıyı bağlayan gizli sayı, son saatlerde isteklerin ne zaman gönderildiği, craft verisi, fiyat listeleri ve item resimleri.
 
 Tutulmayanlar: şifren, çerezler, ne aradığın, ilanlar, satıcı adları, sattıkların. Ayarlardaki log yalnız bellektedir, uygulama kapanınca gider.
 
 ## Silmek
 
-Ayarlar > Log > "Bütün log ve verileri temizle" anahtarı, ayarları ve bütün verileri siler. Tarayıcı bağlıysa pazar sitesinden çıkarır, çerezlerini siler, eklentiyi kaldırır. Aynı düğme eklentinin küçük penceresinde de var. İki şey kalır: sitenin sınırı aşılmasın diye son aramaların saatleri (en çok altı saat) ve tarayıcının kendi kaydettiği şifreler.
+Ayarlar > Log > "Bütün log ve verileri temizle" ayarları ve bütün verileri siler. Tarayıcı bağlıysa pazar sitesinden çıkarır, çerezlerini siler, eklentiyi kaldırır. Aynı düğme eklentinin küçük penceresinde de var. İki şey kalır: sitenin sınırı aşılmasın diye son aramaların saatleri (en çok altı saat) ve tarayıcının kendi kaydettiği şifreler.
 
-## Anahtarlar
+## Normal uygulamaya dönmek
 
-Bir anahtarın içinde senin için verilen ad, bir tarih ve bilgisayarının kodu vardır. Kod, Windows'un kendine verdiği bir numaradan hesaplanır; koddan numaraya dönülemez, uygulama onu hiçbir yere göndermez. Kodu sen iletirsin. Uygulama anahtarı bilgisayarında denetler.
+Ayarlar > Genel > "Normal Affixsmith'e dön" aynı şeyleri siler, tek farkla: tuşların `config.json` içinde kalır, geri gelirsen yeniden ayarlamazsın.
 
-Uygulama en yeni sürümün numarasıyla birlikte hangi anahtarların iptal edildiğini de okur. O listede yalnız sağlama kodları var, anahtar ve ad yok. Liste 30 gün okunamazsa uygulama, okunana kadar açılmaz. Anahtarlar GitHub'da durmaz, onları üreten gizli parça da durmaz. Yüklenen her değişiklik önce ikisi için de taranır.
+## Uygulamanın okuduğu duyuru
+
+Uygulama on beş dakikada bir GitHub'dan küçük bir dosya okur: en yeni sürüm ve hesabını kullanan bölümlerden hangilerinin herkeste kapatıldığı. İmzalıdır, başkası yazamaz. Bölüm kapatabilir, başka bir şey yapamaz. Bu istek, her indirme gibi GitHub'a IP adresini gösterir, bize bir şey söylemez. Duyuru üç gün okunamazsa o bölümler okunana kadar durur.
+
+Anahtar da kayıt da yok. 0.37.7'ye kadarki sürümler, içinde ad olan bir anahtar istiyordu; yeni sürüm açılırken onu bilgisayarından siler.
