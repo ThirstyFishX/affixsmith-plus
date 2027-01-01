@@ -4,7 +4,7 @@
  * Tickets stay in the main process. The window only knows the number of a listing.
  */
 export type Deal = 'travel' | 'message'
-export type DealAnswer = { ok: true } | { ok: false; why: 'old' | /** Switched off for everybody by the note (updates.ts). */ 'off' | /** The note couldn't be read for days. */ 'unread' | /** The live search found it only just now. */ 'early' | /** More presses in a minute than the app lets through. */ 'fast' | /** Many want it: the site asks for a second press. */ 'demand' | 'wait' | 'again' | 'login' | 'check' | 'refused' | /** The site doesn't allow it (403); the reason is only in its text. */ 'barred' | 'error' | 'press'; /** What the site wrote. */ text?: string; until?: number }
+export type DealAnswer = { ok: true } | { ok: false; why: 'old' | /** Switched off for everybody by the note (updates.ts). */ 'off' | /** The note couldn't be read for days. */ 'unread' | /** More presses in a minute than the app lets through. */ 'fast' | /** Many want it: the site asks for a second press. */ 'demand' | 'wait' | 'again' | 'login' | 'check' | 'refused' | /** The site doesn't allow it (403); the reason is only in its text. */ 'barred' | 'error' | 'press'; /** What the site wrote. */ text?: string; until?: number }
 const FIELD: Record<Deal, string> = { travel: 'hideout_token', message: 'whisper_token' }
 type Any = Record<string, any>
 const isTicket = (x: unknown): x is string => typeof x === 'string' && x.length > 20 && x.length < 4000 && /^[\w.=+/-]+$/.test(x)
@@ -26,8 +26,6 @@ export function createBrake(now: () => number) {
     sent(): void { mine.push(now()) },
   }
 }
-/** A new listing of a live search can only be pressed after this time, a different one each time (ms). Long enough to see what it is. */
-export const LOOK = [1200, 2600] as const
 
 /** The site: 15 in a minute, 75 in ten, 300 in an hour, 900 in six (1 January 2027). Presses on its own page count there, too. */
 const LIMITS: readonly (readonly [max: number, ms: number])[] = [[12, 60_000], [60, 600_000], [250, 3_600_000], [750, DEALS_LONGEST]]

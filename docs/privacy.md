@@ -8,7 +8,7 @@ You log in on the official site, in your own browser. A small extension there ta
 
 - It works on `pathofexile2.com` only and talks to no other computer. The app and the extension find each other on your own PC (`127.0.0.1`) and prove with a shared secret that they belong together.
 - It passes on a fixed set of requests: search, listings, history, and Travel or message. Nothing else gets through.
-- While a page of the trade site is open, it notes which limits the site names and whether a live search of yours found something.
+- While a page of the trade site is open, it notes which limits the site names and whether a live search of yours found something. While the site's limit is full, the new listings of a live search wait there before the page loads them. The extension adds no request for that.
 - It can delete the cookies of the trade site, but only when you press the button for that and confirm it.
 
 ## What is kept on your PC

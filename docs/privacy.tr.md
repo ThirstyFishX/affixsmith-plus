@@ -8,7 +8,7 @@ Resmi siteye kendi tarayıcında girersin. Oradaki küçük eklenti, uygulamada 
 
 - Yalnız `pathofexile2.com` üzerinde çalışır, başka bilgisayarla konuşmaz. Uygulama ile eklenti birbirini kendi bilgisayarında bulur (`127.0.0.1`) ve ortak bir gizli sayıyla tanır.
 - Yalnız belirli istekleri geçirir: arama, ilanlar, History, Travel ya da mesaj. Başka bir şey geçmez.
-- Pazar sayfası açıkken sitenin söylediği sınırlara ve live search'ün bir şey bulup bulmadığına bakar.
+- Pazar sayfası açıkken sitenin söylediği sınırlara ve live search'ün bir şey bulup bulmadığına bakar. Sitenin sınırı doluyken live search'ün yeni ilanları, sayfa yüklemeden önce orada sıra bekler. Eklenti bunun için ek istek göndermez.
 - Sitenin çerezlerini silebilir, ama yalnız sen düğmesine basıp onaylarsan.
 
 ## Bilgisayarında ne tutulur?

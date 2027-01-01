@@ -1,9 +1,11 @@
 import { createLive } from '../plus/live.ts'
+import { createPace, isListing } from '../plus/pace.ts'
 import { HEADERS } from '../plus/ways.ts'
 
 /**
- * Runs inside the page of the trade site and only listens: it notes that a live search is open, and what the page itself loads from the trade API. It sends
- * nothing to the site, changes no answer and presses nothing. page.ts, next to it, passes on what it says.
+ * Runs inside the page of the trade site and listens: it notes that a live search is open, and what the page itself loads from the trade API. It sends
+ * nothing of its own, changes no answer and presses nothing. The one thing it does: what a live search of the page loads waits while the limit of the site is
+ * full (pace.ts). page.ts, next to it, passes on what it says.
  */
 const live = createLive(() => performance.now()), tell = (m: object) => window.postMessage({ affixsmith: m }, location.origin)
 let nth = 0
@@ -14,21 +16,43 @@ function came(id: string, url: string, status: number, headers: Iterable<[string
   tell({ t: 'seen', url: url.slice(0, 300), status, headers: Object.fromEntries([...headers].filter(([k]) => HEADERS.test(k))) })
   if (live.wants(id) && status === 200) void Promise.resolve(text()).then((body) => { if (body.length < 2_000_000) tell({ t: 'news', body }) }).catch(() => {})
 }
+/** What a live search of the page wants to load while the limit of the site is full: it waits here for its turn. */
+const pace = createPace<() => void>(() => performance.now())
+let timer: ReturnType<typeof setTimeout> | undefined
+function go(): void {
+  clearTimeout(timer)
+  for (let send = pace.next(); send; send = pace.next()) send()
+  const ms = pace.left(); if (ms !== null) timer = setTimeout(go, Math.max(50, ms))
+}
+const hold = (send: () => void): void => { pace.wait(send); go() }
 const get = window.fetch
 window.fetch = function (this: unknown, ...a: Parameters<typeof fetch>) {
-  const p = get.apply(this as Window, a), url = full(a[0])
-  if (isApi(url)) { const id = `f${++nth}`; live.asked(id, url); p.then((r) => { const c = r.clone(); came(id, url, r.status, r.headers, () => c.text()) }, () => live.wants(id)) }
-  return p
-}
-const { open, send } = XMLHttpRequest.prototype, where = new WeakMap<XMLHttpRequest, string>()
-XMLHttpRequest.prototype.open = function (this: XMLHttpRequest, ...a: unknown[]) { where.set(this, full(a[1])); return (open as (...x: unknown[]) => void).apply(this, a) } as typeof open
-XMLHttpRequest.prototype.send = function (this: XMLHttpRequest, body) {
-  const url = where.get(this) ?? ''
-  if (isApi(url)) {
-    const id = `x${++nth}`; live.asked(id, url)
-    this.addEventListener('loadend', () => came(id, url, this.status, this.getAllResponseHeaders().split(/\r?\n/).filter(Boolean).map((l): [string, string] => { const i = l.indexOf(':'); return [l.slice(0, i).toLowerCase(), l.slice(i + 1).trim()] }), () => (this.responseType === 'json' ? JSON.stringify(this.response) : this.responseType === '' || this.responseType === 'text' ? this.responseText : '')), { once: true })
+  const url = full(a[0]); if (!isApi(url)) return get.apply(this as Window, a)
+  const id = `f${++nth}`, news = live.asked(id, url), list = isListing(url)
+  const send = () => {
+    if (list) pace.sent()
+    const p = get.apply(this as Window, a)
+    p.then((r) => { if (list) pace.answered(r.status, (n) => r.headers.get(n)); const c = r.clone(); came(id, url, r.status, r.headers, () => c.text()) }, () => { if (list) pace.answered(0, () => null); live.wants(id) })
+    return p
   }
-  return send.call(this, body)
+  return news && pace.full() ? new Promise<Response>((ok, no) => hold(() => void send().then(ok, no))) : send()
+}
+const { open, send } = XMLHttpRequest.prototype, where = new WeakMap<XMLHttpRequest, { url: string; later: boolean }>()
+XMLHttpRequest.prototype.open = function (this: XMLHttpRequest, ...a: unknown[]) { where.set(this, { url: full(a[1]), later: a[2] !== false }); return (open as (...x: unknown[]) => void).apply(this, a) } as typeof open
+XMLHttpRequest.prototype.send = function (this: XMLHttpRequest, body) {
+  const at = where.get(this), url = at?.url ?? ''
+  if (!at || !isApi(url)) return send.call(this, body)
+  const id = `x${++nth}`, news = live.asked(id, url), list = isListing(url)
+  const real = () => {
+    if (list) pace.sent()
+    this.addEventListener('loadend', () => {
+      if (list) pace.answered(this.status, (n) => this.getResponseHeader(n))
+      came(id, url, this.status, this.getAllResponseHeaders().split(/\r?\n/).filter(Boolean).map((l): [string, string] => { const i = l.indexOf(':'); return [l.slice(0, i).toLowerCase(), l.slice(i + 1).trim()] }), () => (this.responseType === 'json' ? JSON.stringify(this.response) : this.responseType === '' || this.responseType === 'text' ? this.responseText : ''))
+    }, { once: true })
+    send.call(this, body)
+  }
+  if (news && at.later && pace.full()) hold(() => { if (where.get(this) === at && this.readyState === 1) real() }) // unless the page has used it for something else since
+  else real()
 }
 window.WebSocket = new Proxy(window.WebSocket, { construct(Real, a, made) {
   const s = Reflect.construct(Real, a, made) as WebSocket, id = `s${++nth}`, count = () => tell({ t: 'live', count: live.count() })

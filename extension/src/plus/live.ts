@@ -18,7 +18,8 @@ export function createLive(now: () => number) {
     closed: (id: string): boolean => lines.delete(id),
     /** A message on a line. Only that there was one is used, not what it says. */
     message(id: string, text: string): void { if (lines.has(id) && !/^\s*\{"auth"/.test(text)) told = now() }, // the first one only says that the login is fine
-    asked(id: string, url: string): void { if (lines.size && isPage(url) && now() - told < SOON) pages.add(id) },
+    /** The page loads something. true: it is the news of a live search. */
+    asked(id: string, url: string): boolean { if (!lines.size || !isPage(url) || now() - told >= SOON) return false; pages.add(id); if (pages.size > 200) pages.delete(pages.values().next().value!); return true }, // one that was let go while it waited is never answered
     /** Is the answer to this request the news of a live search? */
     wants: (id: string): boolean => pages.delete(id),
     /** The listings in it that weren't shown yet. */
