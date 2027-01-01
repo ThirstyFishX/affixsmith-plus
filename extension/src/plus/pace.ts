@@ -49,7 +49,10 @@ export function createPace<W>(now: () => number) {
   return {
     /** Does a new listing have to wait, for the limit or for those before it? */
     full: (): boolean => line.length > 0 || until() > 0,
-    wait(w: W): void { line.push({ w, at: now() }); if (line.length > MOST) line.shift() },
+    /** Hands back the one that is let go for it, if there is one. */
+    wait(w: W): W | null { line.push({ w, at: now() }); return line.length > MOST ? line.shift()!.w : null },
+    /** Nobody waits for them any more: the search was closed. */
+    drop(): W[] { const all = line.map((x) => x.w); line = []; return all },
     /** How long (ms) until the next one that waits may go; null if none does. */
     left: (): number | null => (line.length ? Math.max(0, mine() - now()) : null),
     /** The next one that may go now, the newest first. */

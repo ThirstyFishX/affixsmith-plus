@@ -68,7 +68,7 @@ Plus+ uses your account through the same website you use yourself. GGG hasn't ap
 
 **What happens to your account is your own responsibility.** You decide to use Plus+, you get it as it is, and the people who make it take no responsibility for the consequences. The app asks you to agree to that before it starts. If you don't, the normal [Affixsmith](https://github.com/ThirstyFishX/affixsmith) works without your account.
 
-**Don't let a macro or another program press the buttons.** GGG forbids automation, and it can cost you your account. The app makes that harder on purpose: one press does one thing, the button of a new live search listing stands somewhere else each time, and after five presses of Travel or Message in a minute there is a break of five minutes.
+**Don't let a macro or another program press the buttons.** GGG forbids automation, and it can cost you your account. The app makes that harder on purpose: one press does one thing, and the button of a new live search listing stands somewhere else each time.
 
 **We can switch parts off.** If Travel, live search, History or the searches with your account turn out to be a danger, we can stop that part for everybody without a new version. Every copy reads a small signed note for that each quarter of an hour. The note can only switch parts off; it can't make the app do anything, and it tells us nothing about you. If the app can't read it for three days, the parts that use your account rest until it can.
 

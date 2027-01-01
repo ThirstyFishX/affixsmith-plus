@@ -68,7 +68,7 @@ Plus+, hesabını senin de kullandığın site üzerinden kullanır. GGG bunu on
 
 **Hesabına olacaklardan sen sorumlusun.** Plus+'ı kullanmaya sen karar verirsin, programı olduğu gibi alırsın, yapanlar sonucundan sorumlu değildir. Uygulama başlamadan önce bunu onaylamanı ister. Onaylamıyorsan normal [Affixsmith](https://github.com/ThirstyFishX/affixsmith/blob/main/README.tr.md) hesabın olmadan çalışır.
 
-**Düğmelere makro ya da başka bir program bastırma.** GGG otomasyonu yasaklıyor, hesabına mal olabilir. Uygulama bunu bilerek zorlaştırır: bir basış tek iş yapar, live search'e yeni düşen ilanın düğmesi her seferinde başka yerdedir, bir dakikada beş Travel ya da mesajdan sonra beş dakika ara verilir.
+**Düğmelere makro ya da başka bir program bastırma.** GGG otomasyonu yasaklıyor, hesabına mal olabilir. Uygulama bunu bilerek zorlaştırır: bir basış tek iş yapar, live search'e yeni düşen ilanın düğmesi her seferinde başka yerdedir.
 
 **Bölümleri kapatabiliriz.** Travel, live search, History ya da hesabınla arama tehlikeli çıkarsa o bölümü yeni sürüm beklemeden herkeste durdurabiliriz. Her kopya bunun için on beş dakikada bir küçük, imzalı bir duyuru okur. Duyuru yalnız bölüm kapatabilir, uygulamaya bir şey yaptıramaz, seninle ilgili bir şey de söylemez. Uygulama onu üç gün okuyamazsa hesabını kullanan bölümler okunana kadar durur.
 

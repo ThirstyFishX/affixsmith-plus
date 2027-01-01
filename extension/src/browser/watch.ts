@@ -17,25 +17,30 @@ function came(id: string, url: string, status: number, headers: Iterable<[string
   if (live.wants(id) && status === 200) void Promise.resolve(text()).then((body) => { if (body.length < 2_000_000) tell({ t: 'news', body }) }).catch(() => {})
 }
 /** What a live search of the page wants to load while the limit of the site is full: it waits here for its turn. */
-const pace = createPace<() => void>(() => performance.now())
+const pace = createPace<{ go: () => void; drop: () => void }>(() => performance.now())
 let timer: ReturnType<typeof setTimeout> | undefined
 function go(): void {
   clearTimeout(timer)
-  for (let send = pace.next(); send; send = pace.next()) send()
+  for (let w = pace.next(); w; w = pace.next()) w.go()
   const ms = pace.left(); if (ms !== null) timer = setTimeout(go, Math.max(50, ms))
 }
-const hold = (send: () => void): void => { pace.wait(send); go() }
+const hold = (send: () => void, drop = () => {}): void => { pace.wait({ go: send, drop })?.drop(); go() }
+/** The page gives each request 15 seconds. That time starts when it is sent, or one that had to wait longer would be lost at its turn. */
+const OWN = 15_000
+const later = (a: Parameters<typeof fetch>): Parameters<typeof fetch> => (a[1]?.signal ? [a[0], { ...a[1], signal: AbortSignal.timeout(OWN) }] : a)
+/** The page itself has no use for it any more, other than that the time was up. */
+const unwanted = (a: Parameters<typeof fetch>): boolean => !!a[1]?.signal?.aborted && a[1].signal.reason?.name !== 'TimeoutError'
 const get = window.fetch
 window.fetch = function (this: unknown, ...a: Parameters<typeof fetch>) {
   const url = full(a[0]); if (!isApi(url)) return get.apply(this as Window, a)
   const id = `f${++nth}`, news = live.asked(id, url), list = isListing(url)
-  const send = () => {
+  const send = (a: Parameters<typeof fetch>) => {
     if (list) pace.sent()
     const p = get.apply(this as Window, a)
-    p.then((r) => { if (list) pace.answered(r.status, (n) => r.headers.get(n)); const c = r.clone(); came(id, url, r.status, r.headers, () => c.text()) }, () => { if (list) pace.answered(0, () => null); live.wants(id) })
+    p.then((r) => { if (news && r.ok) live.came(url); if (list) pace.answered(r.status, (n) => r.headers.get(n)); const c = news && r.ok ? r.clone() : null; came(id, url, r.status, r.headers, () => c?.text() ?? '') }, () => { if (list) pace.answered(0, () => null); live.wants(id) })
     return p
   }
-  return news && pace.full() ? new Promise<Response>((ok, no) => hold(() => void send().then(ok, no))) : send()
+  return news && pace.full() ? new Promise<Response>((ok, no) => { const end = () => { live.wants(id); no(new DOMException('let go while it waited', 'AbortError')) }; hold(() => { if (unwanted(a)) end(); else void send(later(a)).then(ok, no) }, end) }) : send(a)
 }
 const { open, send } = XMLHttpRequest.prototype, where = new WeakMap<XMLHttpRequest, { url: string; later: boolean }>()
 XMLHttpRequest.prototype.open = function (this: XMLHttpRequest, ...a: unknown[]) { where.set(this, { url: full(a[1]), later: a[2] !== false }); return (open as (...x: unknown[]) => void).apply(this, a) } as typeof open
@@ -47,6 +52,7 @@ XMLHttpRequest.prototype.send = function (this: XMLHttpRequest, body) {
     if (list) pace.sent()
     this.addEventListener('loadend', () => {
       if (list) pace.answered(this.status, (n) => this.getResponseHeader(n))
+      if (news && this.status === 200) live.came(url)
       came(id, url, this.status, this.getAllResponseHeaders().split(/\r?\n/).filter(Boolean).map((l): [string, string] => { const i = l.indexOf(':'); return [l.slice(0, i).toLowerCase(), l.slice(i + 1).trim()] }), () => (this.responseType === 'json' ? JSON.stringify(this.response) : this.responseType === '' || this.responseType === 'text' ? this.responseText : ''))
     }, { once: true })
     send.call(this, body)
@@ -56,6 +62,6 @@ XMLHttpRequest.prototype.send = function (this: XMLHttpRequest, body) {
 }
 window.WebSocket = new Proxy(window.WebSocket, { construct(Real, a, made) {
   const s = Reflect.construct(Real, a, made) as WebSocket, id = `s${++nth}`, count = () => tell({ t: 'live', count: live.count() })
-  if (live.opened(id, s.url)) { count(); s.addEventListener('message', (e) => live.message(id, typeof e.data === 'string' ? e.data : '')); s.addEventListener('close', () => { if (live.closed(id)) count() }) }
+  if (live.opened(id, s.url)) { count(); s.addEventListener('message', (e) => live.message(id, typeof e.data === 'string' ? e.data : '')); s.addEventListener('close', () => { if (live.closed(id)) { count(); if (!live.count()) for (const w of pace.drop()) w.drop() } }) }
   return s
 } })
